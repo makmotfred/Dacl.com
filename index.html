@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elevate Business | Modern Solutions for Growth</title>
+  <!-- Google Fonts + simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefefe;
+      color: #1e1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* buttons & elements */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: #2b5f8a;
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #2b5f8a;
+      color: #2b5f8a;
+    }
+
+    .btn-outline:hover {
+      background: #2b5f8a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e4462;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px -12px rgba(43,95,138,0.35);
+    }
+
+    /* header / navigation */
+    header {
+      padding: 1.2rem 0;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e4462, #2f7c9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      color: #2b5f8a;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e4e;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2b5f8a;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 5rem 0 6rem 0;
+      background: linear-gradient(120deg, #f9fcff 0%, #eef5fa 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-content .badge {
+      background: #e0f0f9;
+      color: #1c6e8f;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #0f2c3d;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4a5b6b;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 0.9;
+      background: url('https://placehold.co/600x500/eef2f5/8ba0b0?text=Business+Growth+Visual') no-repeat center center/cover;
+      border-radius: 2rem;
+      min-height: 320px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      background-size: cover;
+      background-color: #d9e4ec;
+    }
+
+    /* services section */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1e2f3c;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+      color: #5b6f7e;
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 1.8rem;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      flex: 1 1 280px;
+      max-width: 320px;
+      border: 1px solid #ecf3f8;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 36px -12px rgba(43,95,138,0.2);
+      border-color: #cde3ef;
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: #2b5f8a;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: #5f6c7a;
+    }
+
+    /* about section */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      color: #3a4d5e;
+    }
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: left;
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1e6f5c;
+    }
+    .about-image {
+      flex: 1;
+      background: #cbdde9;
+      border-radius: 2rem;
+      min-height: 280px;
+      background-image: url('https://placehold.co/550x400/dce6ed/7c95aa?text=Team+Collaboration');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* testimonials */
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .testimonial {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #eef3f9;
+      flex: 1 1 300px;
+    }
+    .testimonial i {
+      color: #ffb347;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin: 1rem 0;
+      color: #2d4255;
+    }
+    .client-name {
+      font-weight: 700;
+      margin-top: 1rem;
+      color: #1e4462;
+    }
+
+    /* contact section */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 15px 35px -12px rgba(0,0,0,0.05);
+      border: 1px solid #eef2f8;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .contact-detail i {
+      width: 2rem;
+      color: #2b5f8a;
+      font-size: 1.3rem;
+    }
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid #cfdfea;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #2b5f8a;
+      box-shadow: 0 0 0 3px rgba(43,95,138,0.2);
+    }
+    .contact-form button {
+      align-self: flex-start;
+    }
+
+    footer {
+      background: #0e2533;
+      color: #cddfe9;
+      padding: 3rem 0 2rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-col p {
+      max-width: 260px;
+      margin-top: 0.8rem;
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .footer-col a {
+      color: #bdd4e2;
+      text-decoration: none;
+      display: block;
+      margin: 0.5rem 0;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: white;
+    }
+    .social-icons i {
+      font-size: 1.3rem;
+      margin-right: 1rem;
+      transition: 0.2s;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid #1e4057;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero-grid, .about-grid {
+        flex-direction: column;
+      }
+      .hero-image, .about-image {
+        width: 100%;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-bar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-bar">
+    <div class="logo">Elevate<span>Business</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-chart-line"></i> Trusted by 500+ businesses</div>
+        <h1>Smart solutions to scale your business</h1>
+        <p>Strategy, digital tools, and expert guidance — we help you unlock sustainable growth and operational excellence.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Get started <i class="fas fa-arrow-right"></i></a>
+          <a href="#services" class="btn btn-outline">Explore services</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-label="Business team illustration"></div>
+    </div>
+  </section>
+
+  <!-- Services section -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">What we deliver</h2>
+      <div class="section-sub">End-to-end business solutions tailored to your industry and vision.</div>
+      <div class="cards-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+          <h3>Strategy & Analytics</h3>
+          <p>Data-driven insights and actionable roadmaps to boost revenue and market position.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3>Digital Transformation</h3>
+          <p>Automation, cloud solutions & modern platforms that empower your team.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+          <h3>Growth Marketing</h3>
+          <p>From SEO to performance campaigns, we attract and retain ideal customers.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h3>Consulting & Support</h3>
+          <p>Ongoing expert advisory and 24/7 support to keep your business agile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + stats -->
+  <section id="about" class="section" style="background: #fafdff;">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>Who we are — your growth partner</h2>
+        <p>Founded in 2018, ElevateBusiness combines industry expertise with innovative technology to help mid-size companies and startups thrive. Our mission is to break down complexity and build lasting value.</p>
+        <p>We believe in radical transparency, data-led decisions, and a human-first approach. Over the years, we've helped clients increase operational efficiency by an average of 38%.</p>
+        <div class="stats">
+          <div class="stat-item"><div class="stat-number">98%</div><div>Client retention</div></div>
+          <div class="stat-item"><div class="stat-number">150+</div><div>Projects delivered</div></div>
+          <div class="stat-item"><div class="stat-number">12</div><div>Industry awards</div></div>
+        </div>
+      </div>
+      <div class="about-image"></div>
+    </div>
+  </section>
+
+  <!-- testimonials section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What our clients say</h2>
+      <div class="section-sub">Real results from real partnerships.</div>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“ElevateBusiness redesigned our entire digital strategy. Within 6 months, our online conversions increased by 74%. Truly exceptional team.”</p>
+          <div class="client-name">— Sarah M., CEO at Lumina Retail</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“Their consulting framework brought clarity to our scaling challenges. We now have streamlined operations and a clear roadmap for the next 3 years.”</p>
+          <div class="client-name">— David K., Founder, Nimbus Tech</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-left"></i>
+          <p>“Support is outstanding, and the marketing campaigns they ran delivered 3x ROAS. Highly recommend for any serious business.”</p>
+          <div class="client-name">— Priya L., CMO, Vivid Brands</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contact section with functional simple form (demo) -->
+  <section id="contact" class="section" style="background: #f6faff;">
+    <div class="container">
+      <h2 class="section-title">Let’s talk business</h2>
+      <div class="section-sub">Ready to elevate your company? Reach out and we’ll get back within 24h.</div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3><i class="fas fa-comment-dots"></i> Get in touch</h3>
+          <p>We’d love to hear about your goals, challenges, and vision.</p>
+          <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span>101 Business Avenue, Suite 400, New York, NY 10001</span></div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>+1 (800) 543-2109</span></div>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> <span>hello@elevatebusiness.com</span></div>
+          <div class="social-icons" style="margin-top: 1.5rem;">
+            <i class="fab fa-linkedin"></i> <i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i>
+          </div>
+        </div>
+        <form class="contact-form" id="demoContactForm">
+          <input type="text" placeholder="Full name" id="nameInput" required>
+          <input type="email" placeholder="Email address" id="emailInput" required>
+          <input type="text" placeholder="Company (optional)" id="companyInput">
+          <textarea rows="3" placeholder="Tell us about your project..." id="messageInput" required></textarea>
+          <button type="submit" class="btn btn-primary" style="border:none;">Send message <i class="fas fa-paper-plane"></i></button>
+          <p id="formFeedback" style="font-size:0.85rem; margin-top:0.5rem; color:#2c6e2f;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="color:white; background:white; -webkit-background-clip: text; background-clip:text; color:transparent; background: linear-gradient(135deg, #fff, #b9dfef); -webkit-background-clip:text;">ElevateBusiness</div>
+      <p>Modern strategies, real impact. Your trusted partner for business acceleration.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie settings</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <div class="social-icons"><i class="fab fa-linkedin"></i> <i class="fab fa-x-twitter"></i> <i class="fab fa-instagram"></i></div>
+      <p style="margin-top:0.8rem;">📞 +1 (800) 543-2109</p>
+    </div>
+  </div>
+  <div class="container copyright">
+    <p>&copy; 2025 ElevateBusiness — All rights reserved. Designed for growth.</p>
+  </div>
+</footer>
+
+<!-- Simple form handler (demo) -->
+<script>
+  (function() {
+    const form = document.getElementById('demoContactForm');
+    const feedback = document.getElementById('formFeedback');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('nameInput')?.value.trim();
+        const email = document.getElementById('emailInput')?.value.trim();
+        const message = document.getElementById('messageInput')?.value.trim();
+        if (!name || !email || !message) {
+          feedback.style.color = "#b13e3e";
+          feedback.innerText = "Please fill in all required fields (name, email, message).";
+          return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+          feedback.style.color = "#b13e3e";
+          feedback.innerText = "Please enter a valid email address.";
+          return;
+        }
+        // simulate success
+        feedback.style.color = "#1f7a4b";
+        feedback.innerHTML = "<i class='fas fa-check-circle'></i> Thanks " + name + "! We'll reach out shortly.";
+        form.reset();
+        setTimeout(() => {
+          feedback.innerText = "";
+        }, 5000);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
